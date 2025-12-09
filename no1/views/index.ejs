@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Toko - Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container py-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center py-4">
+          <h1 class="mb-2"><i class="bi bi-shop"></i> Admin Toko</h1>
+          <p class="mb-0">Sistem Manajemen Pembelian Produk</p>
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex gap-2 justify-content-center mb-4 flex-wrap">
+            <a href="/pembelian/new" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i> Buat Pembelian Baru
+            </a>
+            <a href="/pembelian/history" class="btn btn-secondary">
+              <i class="bi bi-clock-history"></i> Lihat Riwayat Pembelian
+            </a>
+          </div>
+
+          <h2 class="mb-4"><i class="bi bi-box-seam"></i> Daftar Produk</h2>
+
+          <div class="row g-3">
+            <% products.forEach(product => { %>
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title"><%= product.nama %></h5>
+                  <p class="text-primary fw-bold fs-5">
+                    Rp <%= parseInt(product.harga).toLocaleString('id-ID') %>
+                  </p>
+                  <p class="card-text text-muted small">
+                    <%= product.deskripsi %>
+                  </p>
+                  <% if (product.stock) { %> <% let badgeClass = 'bg-success';
+                  if (product.stock.jumlah === 0) badgeClass = 'bg-danger'; else
+                  if (product.stock.jumlah < 20) badgeClass = 'bg-warning
+                  text-dark'; %>
+                  <span class="badge <%= badgeClass %>">
+                    Stok: <%= product.stock.jumlah %> unit
+                  </span>
+                  <% } else { %>
+                  <span class="badge bg-danger">Stok: 0 unit</span>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

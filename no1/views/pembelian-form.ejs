@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Pembelian - Admin Toko</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body class="bg-light">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center py-3">
+              <h1 class="h3 mb-0">
+                <i class="bi bi-cart-plus"></i> Form Pembelian Baru
+              </h1>
+            </div>
+
+            <div class="card-body p-4">
+              <form action="/pembelian" method="POST" id="purchaseForm">
+                <div class="mb-3">
+                  <label for="produkId" class="form-label fw-bold"
+                    >Pilih Produk:</label
+                  >
+                  <select
+                    name="produkId"
+                    id="produkId"
+                    class="form-select"
+                    required
+                  >
+                    <option value="">-- Pilih Produk --</option>
+                    <% products.forEach(product => { %> <% if (product.stock &&
+                    product.stock.jumlah > 0) { %>
+                    <option
+                      value="<%= product.id %>"
+                      data-price="<%= product.harga %>"
+                      data-stock="<%= product.stock.jumlah %>"
+                      data-name="<%= product.nama %>"
+                    >
+                      <%= product.nama %> - Rp <%=
+                      parseInt(product.harga).toLocaleString('id-ID') %>
+                    </option>
+                    <% } %> <% }); %>
+                  </select>
+                </div>
+
+                <div id="productInfo" class="alert alert-info d-none">
+                  <div class="mb-2">
+                    <strong>Harga Satuan:</strong> <span id="infoPrice">-</span>
+                  </div>
+                  <div>
+                    <strong>Stok Tersedia:</strong>
+                    <span id="infoStock">-</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="jumlah" class="form-label fw-bold"
+                    >Jumlah Pembelian:</label
+                  >
+                  <input
+                    type="number"
+                    name="jumlah"
+                    id="jumlah"
+                    class="form-control"
+                    min="1"
+                    required
+                    placeholder="Masukkan jumlah"
+                  />
+                </div>
+
+                <div id="totalPrice" class="alert alert-success d-none">
+                  <h5 class="mb-0">
+                    Total: <span id="totalAmount">Rp 0</span>
+                  </h5>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <a href="/" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Kembali
+                  </a>
+                  <button
+                    type="submit"
+                    class="btn btn-primary flex-grow-1"
+                    id="submitBtn"
+                    disabled
+                  >
+                    <i class="bi bi-check-circle"></i> Buat Pembelian
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const produkSelect = document.getElementById("produkId");
+      const jumlahInput = document.getElementById("jumlah");
+      const productInfo = document.getElementById("productInfo");
+      const infoPrice = document.getElementById("infoPrice");
+      const infoStock = document.getElementById("infoStock");
+      const totalPrice = document.getElementById("totalPrice");
+      const totalAmount = document.getElementById("totalAmount");
+      const submitBtn = document.getElementById("submitBtn");
+
+      let currentPrice = 0;
+      let maxStock = 0;
+
+      produkSelect.addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+
+        if (this.value) {
+          currentPrice = parseFloat(selectedOption.dataset.price);
+          maxStock = parseInt(selectedOption.dataset.stock);
+
+          infoPrice.textContent = "Rp " + currentPrice.toLocaleString("id-ID");
+          infoStock.textContent = maxStock + " unit";
+          productInfo.classList.remove("d-none");
+
+          jumlahInput.max = maxStock;
+          calculateTotal();
+        } else {
+          productInfo.classList.add("d-none");
+          totalPrice.classList.add("d-none");
+          jumlahInput.value = "";
+          submitBtn.disabled = true;
+        }
+      });
+
+      jumlahInput.addEventListener("input", calculateTotal);
+
+      function calculateTotal() {
+        const jumlah = parseInt(jumlahInput.value) || 0;
+
+        if (jumlah > 0 && jumlah <= maxStock && produkSelect.value) {
+          const total = currentPrice * jumlah;
+          totalAmount.textContent = "Rp " + total.toLocaleString("id-ID");
+          totalPrice.classList.remove("d-none");
+          submitBtn.disabled = false;
+        } else {
+          totalPrice.classList.add("d-none");
+          submitBtn.disabled = true;
+        }
+
+        if (jumlah > maxStock) {
+          Swal.fire({
+            icon: "warning",
+            title: "Stok Tidak Mencukupi",
+            text: "Jumlah melebihi stok yang tersedia!",
+            confirmButtonColor: "#0d6efd",
+          });
+          jumlahInput.value = maxStock;
+          calculateTotal();
+        }
+      }
+    </script>
+  </body>
+</html>

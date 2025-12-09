@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chatbot Gemini AI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="chat-header">
+        <h1>Chatbot Gemini AI</h1>
+        <p>Powered by Google Gemini & Node.js</p>
+        <div class="status" id="status">
+          <span class="status-indicator"></span>
+          <span id="statusText">Menghubungkan...</span>
+        </div>
+      </div>
+
+      <div class="chat-box" id="chatBox">
+        <!-- Pesan akan ditambahkan secara dinamis oleh JavaScript -->
+      </div>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Ketik pesan Anda di sini..."
+          autocomplete="off"
+          disabled
+        />
+        <button id="sendBtn" disabled>
+          <span id="btnText">Kirim</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
